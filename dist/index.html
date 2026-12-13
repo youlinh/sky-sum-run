@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06347b">
+<title>云端数字跑酷</title>
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/flight.png" as="image">
+<link rel="preload" href="./assets/mont.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff9aa"/><stop offset=".42" stop-color="#ffe343"/><stop offset="1" stop-color="#ff9500"/></linearGradient>
+  <linearGradient id="yellow" x2=".3" y2="1"><stop stop-color="#e67a00"/><stop offset="1" stop-color="#ffce24"/></linearGradient>
+  <linearGradient id="frost" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#74e2ff"/></linearGradient>
+  <symbol id="coin" viewBox="0 0 48 48">
+   <ellipse cx="24" cy="25.4" rx="21" ry="20.7" fill="#cb5904" stroke="#813604"/>
+   <circle cx="24" cy="22" r="20" fill="url(#gold)" stroke="#fff294" stroke-width="1.6"/>
+   <circle cx="24" cy="22" r="15.8" fill="url(#yellow)" stroke="#ffa507" stroke-width="1.5"/>
+   <path d="M24 9 28 17 37 18.5 30.4 25 32 34 24 29.7 16 34 17.5 25 11 18.5 20 17Z" fill="#d67804" transform="translate(0 1.3)"/>
+   <path d="M24 9 28 17 37 18.5 30.4 25 32 34 24 29.7 16 34 17.5 25 11 18.5 20 17Z" fill="url(#gold)" stroke="#ffe670"/>
+   <path d="M7 15Q12 3 26 3" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="key" viewBox="0 0 48 48">
+   <path id="keyPath" d="M22 19A12.6 12.6 0 1 1 29.4 26L25.7 30 29 33.5 24.5 38 21 34.6 18 37.6 21.6 41 17.1 45.5 13.5 42 11.5 44 4 44 4 37ZM30 12A4.8 4.8 0 1 0 39.6 12A4.8 4.8 0 1 0 30 12" fill-rule="evenodd" stroke-width="2" stroke-linejoin="round" transform="translate(0 1)" fill="#ad5306" stroke="#ad5306"/>
+   <use href="#keyPath" transform="translate(0 -2.3)" style="filter:brightness(1.4)"/>
+   <path d="M22 19A12.6 12.6 0 1 1 29.4 26L25.7 30 29 33.5 24.5 38 21 34.6 18 37.6 21.6 41 17.1 45.5 13.5 42 11.5 44 4 44 4 37ZM30 12A4.8 4.8 0 1 0 39.6 12A4.8 4.8 0 1 0 30 12" fill="url(#gold)" stroke="#fff398" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 -2)"/>
+   <path d="M7 37 22 22" fill="none" stroke="#fff5b6" stroke-width="2.3"/>
+  </symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M7.3 8a4.8 4.8 0 1 1 7.4 3.7c-1.6 1-2.6 1.5-2.6 3.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.8"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 8h4.2L12 3v18l-5.8-5H2Z"/><path d="M15.5 8.2q3 3.8 0 7.6M18.8 5q5.8 7 0 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M2 8h4.2L12 3v18l-5.8-5H2Z"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 40 40"><path d="M11 18v-5a9 9 0 0 1 18 0v5" fill="none" stroke="currentColor" stroke-width="4.5"/><path fill-rule="evenodd" d="M8 16H32Q35 16 35 19V34Q35 37 32 37H8Q5 37 5 34V19Q5 16 8 16M18.5 27.5V32h3v-4.5a3.3 3.3 0 1 0-3 0"/></symbol>
+  <symbol id="up" viewBox="0 0 44 44"><path d="M3 15 22 3l19 12v10L22 13 3 25Z M3 31l19-12 19 12v10L22 29 3 41Z" fill="url(#frost)" stroke="#fff" stroke-linejoin="round" stroke-width="1"/></symbol>
+  <symbol id="bolt" viewBox="0 0 40 40"><path d="M19 2H35L22 16H34L8 39l8-17H5Z" fill="url(#gold)" stroke="#fff591" stroke-linejoin="round"/></symbol>
+  <symbol id="flag" viewBox="0 0 32 32"><g transform="skewX(-10) translate(4)"><path d="M3 3v26" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M6 3h21v16H6Z" fill="white"/><path d="M6 3h5.25v5.34H6Zm10.5 0h5.25v5.34H16.5ZM11.25 8.33h5.25v5.34h-5.25Zm10.5 0H27v5.34h-5.25ZM6 13.66h5.25V19H6Zm10.5 0h5.25V19H16.5Z" fill="#12294b"/></g></symbol>
+  <symbol id="play" viewBox="0 0 36 36"><path d="M6.8 5.1q0-3.1 3.2-1.4l21.4 12.5q3 1.8 0 3.6L10 32.3q-3.2 1.7-3.2-1.4Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5Z"/></symbol>
+  <symbol id="steer" viewBox="0 0 40 40"><path d="M23 5 8 20l15 15m11-30L19 20l15 15" stroke="currentColor" stroke-width="5" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="crown" viewBox="0 0 48 48"><path d="M4 13l10 7L24 7l10 13 10-7-6 21H10zm6 24h28v5H10Z" fill="url(#gold)" stroke="#fff4af" stroke-linejoin="round"/><g fill="#fff4af"><circle cx="4" cy="12" r="3"/><circle cx="24" cy="6" r="3"/><circle cx="44" cy="12" r="3"/></g></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m1 11 11-9 11 9-2 2-1-1v10h-6v-7h-4v7H4V12l-1 1Z"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M4 12a8.5 8.5 0 1 1 2 6M4 3v9h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+<main id="game">
+ <div id="homeView">
+  <div id="poster"></div>
+  <div class="wash"></div>
+  <div class="glints" aria-hidden="true"></div>
+  <header id="top">
+   <div class="wallet">
+    <div class="balance" aria-label="金币"><svg><use href="#coin"/></svg><span id="goldText">0</span></div>
+    <div class="balance" aria-label="钥匙"><svg><use href="#key"/></svg><span id="keyText">0</span></div>
+   </div>
+   <div class="tools">
+    <button class="round" id="guide" aria-label="玩法说明" title="玩法说明"><svg><use href="#help"/></svg></button>
+    <button class="round" id="audio" aria-label="关闭声音" title="关闭声音"><svg><use href="#sound"/></svg></button>
+    <button class="round" id="full" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+   </div>
+  </header>
+  <section class="menu">
+   <h1><img src="./assets/title.svg" width="528" height="260" alt="云端数字跑酷"></h1>
+   <div class="options">
+    <div class="stageTab"><svg><use href="#flag"/></svg>普通关<i></i><b id="stageNum">01</b><span>/ 300</span></div>
+    <button id="start" class="action primary"><span><svg><use href="#play"/></svg>开始游戏</span></button>
+    <div class="under">
+     <button id="levelUp" class="action small cyan"><span><svg><use href="#up"/></svg>升级</span><i id="available" hidden></i></button>
+     <button id="charge" class="action small steel"><span><svg><use href="#lock"/></svg>冲锋关</span></button>
+    </div>
+   </div>
+  </section>
+ </div>
+ <section id="track" hidden aria-label="云端跑道">
+  <canvas id="race"></canvas>
+  <div id="hud">
+   <div class="stageHud"><svg><use href="#flag"/></svg><span id="levelName"></span></div>
+   <div class="progress"><div id="fill"></div><div id="pin"></div><svg><use href="#flag"/></svg></div>
+   <button id="pauseBtn" class="round" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+   <div class="score"><div id="rank"></div><div id="target"></div></div>
+   <div id="math" aria-live="polite"></div>
+   <div id="hint"></div>
+   <button class="steer" id="left" aria-label="向左变道"><svg><use href="#steer"/></svg></button>
+   <button class="steer" id="right" aria-label="向右变道"><svg><use href="#steer"/></svg></button>
+  </div>
+  <div id="ready" hidden></div>
+ </section>
+ <section id="overlay" hidden>
+  <div id="dialog" aria-modal="true" role="dialog" aria-labelledby="heading"></div>
+ </section>
+ <div id="tip" role="status" hidden></div>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
